@@ -34,7 +34,7 @@ svg text{fill:var(--fg);text-anchor:middle;font-size:13px}svg text.name{font-wei
 g.cut{opacity:.28}
 .maze{display:grid;gap:2px;max-width:820px;margin:0 auto}
 .maze button{aspect-ratio:1;min-width:0;border:0;border-radius:3px;background:var(--soft);padding:0;font-size:clamp(.55rem,1.6vw,.95rem);font-weight:700}
-p.by{color:var(--mute,#667);font-size:.95rem;margin:-4px 0 12px}p.by a{font-weight:600}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}footer.legal{max-width:760px;margin:30px auto;padding:14px 18px;font-size:.8rem;color:#667;border-top:1px solid #ccd}@media print{body{display:none}}details.easy{border:1px solid var(--ok);border-radius:10px;margin:12px 0;padding:0 12px;background:var(--soft)}details.easy>summary{cursor:pointer;font-weight:600;color:var(--ok);padding:10px 0}details.easy[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}details.easy .codehilite{margin:0 0 12px}
+p.by{color:var(--mute,#667);font-size:.95rem;margin:-4px 0 12px}p.by a{font-weight:600}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}footer.legal{max-width:760px;margin:30px auto;padding:14px 18px;font-size:.8rem;color:#667;border-top:1px solid #ccd}@media print{body{display:none}}.copybtn{background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;margin:6px 0}details.easy{border:1px solid var(--ok);border-radius:10px;margin:12px 0;padding:0 12px;background:var(--soft)}details.easy>summary{cursor:pointer;font-weight:600;color:var(--ok);padding:10px 0}details.easy[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}details.easy .codehilite{margin:0 0 12px}
 .maze .fr{outline:3px solid #f59e0b;outline-offset:-3px}.maze .cur{outline:3px solid #dc2626;outline-offset:-3px}.maze .wall{background:#6b7280}.maze button{white-space:nowrap;overflow:hidden;font-size:min(.8rem,2.4vw)}.maze .mud{background:#a1793f66}.maze .seen{box-shadow:inset 0 0 0 40px #2563eb45}.maze .path{background:var(--acc);box-shadow:none;color:var(--bg)}
 .puzzle,.ttt{display:grid;grid-template-columns:repeat(3,84px);gap:6px;justify-content:center;margin:8px 0}
 .puzzle button,.ttt button{height:84px;font-size:2rem;font-weight:700;padding:0}.puzzle .home{border-color:var(--ok);border-width:3px}.puzzle .blank{visibility:hidden}.ttt .hint{color:var(--dim);font-size:1.05rem;font-weight:400}.ttt .x{color:var(--acc)}.ttt .o{color:var(--warn)}
@@ -193,7 +193,7 @@ p.by{color:var(--mute,#667);font-size:.95rem;margin:-4px 0 12px}p.by a{font-weig
 .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
 .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
 }
-</style></head><body><div class="tabs"><a href="#lab1" data-p="lab1">Lab 1: Search</a><a href="#lab2" data-p="lab2">Lab 2: Adversarial</a><a href="#lab3" data-p="lab3">Lab 3: CSP</a></div>
+</style></head><body><div class="tabs"><a href="#lab1" data-p="lab1">Lab 1: Search</a><a href="#lab2" data-p="lab2">Lab 2: Adversarial</a><a href="#lab3" data-p="lab3">Lab 3: CSP</a><a href="#setup" data-p="setup">Setup</a></div>
 <section class="page" id="lab1"><main>
 <h1>Lab 1: Search Algorithms</h1>
 <p class="by">Prepared by <a href="https://linkedin.com/in/ashrafulhaqove" target="_blank" rel="noopener">Md. Ashraful Haque</a></p>
@@ -5161,6 +5161,79 @@ ORDER-LCV(var):                                # which value first?
 <li>The student notebook's E1 cell already contains the working <code>consistent(...)</code> check, with the <code>_todo('E1')</code> lines left commented out. The solution notebook is the reference for all other blanks.</li>
 </ul>
 </main></section>
+<section class="page" id="setup"><main>
+<h1>Setup: one cell for all 3 labs</h1>
+<p class="by">Prepared by <a href="https://linkedin.com/in/ashrafulhaqove" target="_blank" rel="noopener">Md. Ashraful Haque</a></p>
+<nav></nav>
+<p>Everything in Labs 1, 2 and 3 uses only the <strong>Python standard library</strong>. Nothing to install (no <code>pip</code>, no internet). You need <strong>Python 3.8 or newer</strong>: Jupyter, VS Code or Google Colab all work.</p>
+<p><strong>How to use it</strong></p>
+<ol>
+<li>Open a lab notebook.</li>
+<li>Add a new code cell at the very top and paste the cell below.</li>
+<li>Run it. It should end with <code>Setup OK</code>.</li>
+<li>Run the lab cells from top to bottom.</li>
+</ol>
+<button class="copybtn" onclick="copyNext(this)">Copy this cell</button>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># ===== CSE 902 AI: one-cell setup for Lab 1 (search), Lab 2 (adversarial), Lab 3 (CSP) =====</span>
+<span class="c1"># Standard library only: nothing to install.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&lt;</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>                                    <span class="c1"># the labs need Python 3.8 or newer</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Python 3.8+ needed, you have </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># --- everything the three labs import ---</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="o">,</span><span class="w"> </span><span class="nn">heapq</span><span class="o">,</span><span class="w"> </span><span class="nn">itertools</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>        <span class="c1"># Lab 1, 2, 3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>                                    <span class="c1"># BFS queue, AC-3 queue</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>                         <span class="c1"># Node, SearchResult, CSP</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Hashable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">setrecursionlimit</span><span class="p">(</span><span class="mi">10_000</span><span class="p">)</span>      <span class="c1"># DLS, minimax and backtracking are recursive: allow deep calls</span>
+<span class="c1"># random.seed(0)                   # uncomment for repeatable random games and MCTS</span>
+
+<span class="c1"># --- quick self-test: tiny heap, queue and dataclass ---</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]);</span> <span class="n">q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span> <span class="k">assert</span> <span class="n">q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span>          <span class="c1"># FIFO queue works</span>
+<span class="n">h</span> <span class="o">=</span> <span class="p">[];</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">));</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">));</span> <span class="k">assert</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">)</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_T</span><span class="p">:</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">assert</span> <span class="n">_T</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">x</span> <span class="o">==</span> <span class="mi">3</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Setup OK: Python </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">. Ready for Lab 1, Lab 2 and Lab 3."</span><span class="p">)</span>
+</code></pre></div>
+
+<h3>What each lab needs</h3>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Modules used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab 1 (search)</td>
+<td><code>collections.deque</code>, <code>dataclasses</code>, <code>typing</code>, <code>heapq</code>, <code>itertools</code>, <code>time</code></td>
+</tr>
+<tr>
+<td>Lab 2 (tic-tac-toe)</td>
+<td><code>math</code>, <code>random</code>, <code>re</code>, <code>argparse</code></td>
+</tr>
+<tr>
+<td>Lab 3 (N-Queens CSP)</td>
+<td><code>collections.deque</code>, <code>dataclasses</code>, <code>typing</code>, <code>time</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Notes</h3>
+<ul>
+<li>Each lab notebook still has its own import cell. Run it as well: this setup only makes sure nothing is missing.</li>
+<li><code>from __future__ import annotations</code> (used at the top of the Lab 3 notebook) must stay in the lab's own cell, because it only works as the first line of a cell.</li>
+<li>If a cell behaves strangely, use <strong>Kernel → Restart</strong> and run the cells again from the top, in order.</li>
+<li>Lab 2's checker uses <code>argparse</code>; in a notebook call <code>run_checks()</code> instead of the command line.</li>
+</ul>
+</main></section>
 <script>
 const $=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))n.startsWith('on')?e[n]=v:e.setAttribute(n,v);e.append(...k);return e};
 const btn=(t,f)=>$('button',{type:'button',onclick:f},t);
@@ -5652,7 +5725,10 @@ function mctsSim(box){
       const g=sv('g',{class:c.trim()});g.append(sv('circle',{cx:x,cy:y,r:23,class:'node'}),sv('text',{x,y:y-3,class:'name'},label),sv('text',{x,y:y+11,class:'h'},k.visits?`${k.wins}/${k.visits}`:'0/0'));svg.append(g)};
     nodeEl(tree,'root');kids.forEach(k=>nodeEl(k,'sq '+k.move));gk.forEach(k=>nodeEl(k,'sq '+k.move));
     const note=$('div',{class:'dim'},`Tree: each circle shows the square played and wins/visits. Green path = where the last iteration went; thick blue ring = the node it just added. Bottom row = the best children of sq ${focus?focus.move:'-'}. Filled = most visited.`);
-    stage.append($('div',{class:'scroll'},svg),note,$('div',{class:'row'},boardEl(b0,i=>String(i),()=>{}),t),$('div',{class:'dim'},`Root visits: ${tree.visits}. Highlighted = most visited (the move MCTS would play).`))};
+    const side=(el,css)=>{el.style.cssText=css;return el};
+    const left=side($('div',{},$('div',{class:'scroll'},svg),note),'flex:1 1 400px;min-width:0'),
+      right=side($('div',{},boardEl(b0,i=>String(i),()=>{}),t,$('div',{class:'dim'},`Root visits: ${tree.visits}. Highlighted = most visited (the move MCTS would play).`)),'flex:0 1 400px;min-width:0;overflow-x:auto');
+    stage.append(side($('div',{},left,right),'display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start'))};
   const reset=()=>{b0=BOARDS[st.board][1].slice();tree=mNode(b0,turn(b0),null,null);tree.last=null;tree.newest=null;log.textContent=`${mark(tree.p)} to move. Squares show their numbers.`;draw()};
   const run=n=>{let last;for(let i=0;i<n;i++)last=iterate(tree,st.C);log.textContent=last;draw()};
   body.append(seg('Board',Object.entries(BOARDS).map(([k,v])=>[k,v[0]]),'win',v=>{st.board=v;reset()}),
@@ -5832,7 +5908,8 @@ const SIMS={flow:flowSim,graph:graphSim,maze:mazeSim,puzzle:puzzleSim,tree:treeS
 document.querySelectorAll('.sim').forEach(el=>SIMS[el.dataset.sim](el,el.dataset.arg));
 
 
-["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});
+function copyNext(b){const t=b.nextElementSibling.textContent;const done=()=>{b.textContent="Copied!";setTimeout(()=>b.textContent="Copy this cell",1500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done);else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);window.__ok=1;a.select();document.execCommand("copy");window.__ok=0;a.remove();done()}}
+["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(e){document.addEventListener(e,function(x){if(!window.__ok)x.preventDefault()})});
 
 const pages=[...document.querySelectorAll('.page')],tabs=[...document.querySelectorAll('.tabs a')];
 function show(id){if(!pages.some(p=>p.id===id))id=pages[0].id;
