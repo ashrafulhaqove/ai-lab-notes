@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSE902 AI: Lab Notes</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="copyright" content="(c) 2026 Md. Ashraful Haque. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSE902 AI: Lab Notes</title><style>
 :root{--bg:#fff;--fg:#1d1d1f;--dim:#6b6b70;--line:#e3e3e6;--soft:#f5f5f7;--acc:#2563eb;--ok:#16a34a;--warn:#d97706;--mark:#e4ebfb}
 @media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#e8e8ea;--dim:#9a9aa0;--line:#2e2e33;--soft:#1e1e22;--acc:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--mark:#26324a}}
 *{box-sizing:border-box}
@@ -34,7 +34,7 @@ svg text{fill:var(--fg);text-anchor:middle;font-size:13px}svg text.name{font-wei
 g.cut{opacity:.28}
 .maze{display:grid;gap:2px;max-width:820px;margin:0 auto}
 .maze button{aspect-ratio:1;min-width:0;border:0;border-radius:3px;background:var(--soft);padding:0;font-size:clamp(.55rem,1.6vw,.95rem);font-weight:700}
-p.by{color:var(--mute,#667);font-size:.95rem;margin:-4px 0 12px}p.by a{font-weight:600}details.easy{border:1px solid var(--ok);border-radius:10px;margin:12px 0;padding:0 12px;background:var(--soft)}details.easy>summary{cursor:pointer;font-weight:600;color:var(--ok);padding:10px 0}details.easy[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}details.easy .codehilite{margin:0 0 12px}
+p.by{color:var(--mute,#667);font-size:.95rem;margin:-4px 0 12px}p.by a{font-weight:600}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}footer.legal{max-width:760px;margin:30px auto;padding:14px 18px;font-size:.8rem;color:#667;border-top:1px solid #ccd}@media print{body{display:none}}details.easy{border:1px solid var(--ok);border-radius:10px;margin:12px 0;padding:0 12px;background:var(--soft)}details.easy>summary{cursor:pointer;font-weight:600;color:var(--ok);padding:10px 0}details.easy[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}details.easy .codehilite{margin:0 0 12px}
 .maze .fr{outline:3px solid #f59e0b;outline-offset:-3px}.maze .cur{outline:3px solid #dc2626;outline-offset:-3px}.maze .wall{background:#6b7280}.maze button{white-space:nowrap;overflow:hidden;font-size:min(.8rem,2.4vw)}.maze .mud{background:#a1793f66}.maze .seen{box-shadow:inset 0 0 0 40px #2563eb45}.maze .path{background:var(--acc);box-shadow:none;color:var(--bg)}
 .puzzle,.ttt{display:grid;grid-template-columns:repeat(3,84px);gap:6px;justify-content:center;margin:8px 0}
 .puzzle button,.ttt button{height:84px;font-size:2rem;font-weight:700;padding:0}.puzzle .home{border-color:var(--ok);border-width:3px}.puzzle .blank{visibility:hidden}.ttt .hint{color:var(--dim);font-size:1.05rem;font-weight:400}.ttt .x{color:var(--acc)}.ttt .o{color:var(--warn)}
@@ -5832,6 +5832,8 @@ const SIMS={flow:flowSim,graph:graphSim,maze:mazeSim,puzzle:puzzleSim,tree:treeS
 document.querySelectorAll('.sim').forEach(el=>SIMS[el.dataset.sim](el,el.dataset.arg));
 
 
+["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});
+
 const pages=[...document.querySelectorAll('.page')],tabs=[...document.querySelectorAll('.tabs a')];
 function show(id){if(!pages.some(p=>p.id===id))id=pages[0].id;
   pages.forEach(p=>p.classList.toggle('on',p.id===id));tabs.forEach(t=>t.classList.toggle('on',t.dataset.p===id));
@@ -5840,4 +5842,4 @@ tabs.forEach(t=>t.onclick=e=>{e.preventDefault();show(t.dataset.p);scrollTo(0,0)
 document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el){e.preventDefault();el.scrollIntoView()}});
 let first='lab1';try{first=localStorage.getItem('aiLabPage')||'lab1'}catch(e){}
 show(location.hash.slice(1).split('-')[0]||first);
-</script></body></html>
+</script><footer class="legal">&copy; 2026 Md. Ashraful Haque. All rights reserved. These notes are for personal study only. Copying, reproducing, republishing, redistributing, scraping, or using them (in whole or in part) for AI training or any commercial purpose is not permitted without written permission. Third-party course material (CSE 902, University of Dhaka; Russell &amp; Norvig) remains the property of its owners.</footer></body></html>
